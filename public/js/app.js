@@ -22926,17 +22926,37 @@ var axiosInstance = axios__WEBPACK_IMPORTED_MODULE_1__["default"].create({
   }
 });
 axiosInstance.interceptors.request.use(function (config) {
-  var token = document.head.querySelector('meta[name="csrf-token"]');
-  if (token) {
-    config.headers['X-CSRF-TOKEN'] = token.content;
+  // SIEMPRE intentar ambas fuentes, no solo una u otra
+
+  // 1. Meta tag CSRF-TOKEN
+  var metaToken = document.head.querySelector('meta[name="csrf-token"]');
+  if (metaToken) {
+    config.headers['X-CSRF-TOKEN'] = metaToken.content;
+    console.log('✓ Meta CSRF-TOKEN:', metaToken.content.substring(0, 20) + '...');
+  } else {
+    console.log('✗ Meta CSRF-TOKEN no encontrado');
   }
+
+  // 2. Cookie XSRF-TOKEN (CRÍTICO para Laravel)
+  var xsrfMatch = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
+  if (xsrfMatch) {
+    config.headers['X-XSRF-TOKEN'] = decodeURIComponent(xsrfMatch[1]);
+    console.log('✓ Cookie X-XSRF-TOKEN:', decodeURIComponent(xsrfMatch[1]).substring(0, 20) + '...');
+  } else {
+    console.log('✗ Cookie XSRF-TOKEN no encontrada');
+  }
+  console.log('Headers finales:', {
+    'X-CSRF-TOKEN': config.headers['X-CSRF-TOKEN'] ? 'presente' : 'ausente',
+    'X-XSRF-TOKEN': config.headers['X-XSRF-TOKEN'] ? 'presente' : 'ausente'
+  });
   return config;
 });
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
-  var _error$response, _error$response2;
-  if (((_error$response = error.response) === null || _error$response === void 0 ? void 0 : _error$response.status) === 401 || ((_error$response2 = error.response) === null || _error$response2 === void 0 ? void 0 : _error$response2.status) === 419) {
+  var _error$response, _error$response2, _error$response3, _error$response4;
+  console.error('Error Axios:', (_error$response = error.response) === null || _error$response === void 0 ? void 0 : _error$response.status, (_error$response2 = error.response) === null || _error$response2 === void 0 ? void 0 : _error$response2.data);
+  if (((_error$response3 = error.response) === null || _error$response3 === void 0 ? void 0 : _error$response3.status) === 401 || ((_error$response4 = error.response) === null || _error$response4 === void 0 ? void 0 : _error$response4.status) === 419) {
     window.location.href = '/auth/login';
   }
   return Promise.reject(error);
@@ -213465,11 +213485,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var mitt__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! mitt */ "./node_modules/mitt/dist/mitt.mjs");
 /* harmony import */ var sweetalert2__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! sweetalert2 */ "./node_modules/sweetalert2/dist/sweetalert2.all.js");
 /* harmony import */ var sweetalert2__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(sweetalert2__WEBPACK_IMPORTED_MODULE_9__);
+ // ← Solo esto, ya asigna window.axios
 
 
 
-
-
+// ❌ ELIMINAR: import axiosInstance from './bootstrap';
 
 
 
@@ -213478,7 +213498,9 @@ __webpack_require__.r(__webpack_exports__);
 
 var EventBus = (0,mitt__WEBPACK_IMPORTED_MODULE_8__["default"])();
 var app = (0,vue__WEBPACK_IMPORTED_MODULE_1__.createApp)(_components_App_vue__WEBPACK_IMPORTED_MODULE_2__["default"]);
-app.config.globalProperties.$axios = _bootstrap__WEBPACK_IMPORTED_MODULE_0__["default"];
+
+// ✅ Usar window.axios que ya fue configurado en bootstrap.js
+app.config.globalProperties.$axios = window.axios;
 app.config.globalProperties.$moment = (moment__WEBPACK_IMPORTED_MODULE_4___default());
 app.config.globalProperties.$bus = EventBus;
 app.config.globalProperties.$swal = (sweetalert2__WEBPACK_IMPORTED_MODULE_9___default());

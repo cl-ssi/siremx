@@ -18,19 +18,20 @@ class UsersController extends Controller
 {
    public function getListarUsuarios(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser  = $request->idUser;
-      $cNombre  = $request->cNombre;
+      $idUser = $request->idUser;
+      $cNombre = $request->cNombre;
       $cUsuario = $request->cUsuario;
-      $cCorreo  = $request->cCorreo;
-      $cEstado  = $request->cEstado;
+      $cCorreo = $request->cCorreo;
+      $cEstado = $request->cEstado;
 
-      $idUser   = ($idUser == NULL) ? ($idUser = 0) : $idUser;
-      $cNombre  = ($cNombre == NULL) ? ($cNombre = '') : $cNombre;
+      $idUser = ($idUser == NULL) ? ($idUser = 0) : $idUser;
+      $cNombre = ($cNombre == NULL) ? ($cNombre = '') : $cNombre;
       $cUsuario = ($cUsuario == NULL) ? ($cUsuario = '') : $cUsuario;
-      $cCorreo  = ($cCorreo == NULL) ? ($cCorreo = '') : $cCorreo;
-      $cEstado  = ($cEstado == NULL) ? ($cEstado = '') : $cEstado;
+      $cCorreo = ($cCorreo == NULL) ? ($cCorreo = '') : $cCorreo;
+      $cEstado = ($cEstado == NULL) ? ($cEstado = '') : $cEstado;
 
       $sql = "
             SELECT usuario.id,
@@ -70,27 +71,28 @@ class UsersController extends Controller
 
    public function setRegistrarUsuario(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $run            = $request->run;
-      $dv             = $request->dv;
-      $cNombre        = $request->cNombre;
+      $run = $request->run;
+      $dv = $request->dv;
+      $cNombre = $request->cNombre;
       $cSegundoNombre = $request->cSegundoNombre;
-      $cApellido      = $request->cApellido;
-      $cUsuario       = $request->cUsuario;
-      $cCorreo        = $request->cCorreo;
-      $cContrasena    = Hash::make($request->cContrasena);
-      $oFototgrafia   = $request->oFotografia;
+      $cApellido = $request->cApellido;
+      $cUsuario = $request->cUsuario;
+      $cCorreo = $request->cCorreo;
+      $cContrasena = Hash::make($request->cContrasena);
+      $oFototgrafia = $request->oFotografia;
 
-      $run            = ($run == NULL) ? ($run = '') : $run;
-      $dv             = ($dv == NULL) ? ($dv = '') : $dv;
-      $cNombre        = ($cNombre == NULL) ? ($cNombre = '') : $cNombre;
+      $run = ($run == NULL) ? ($run = '') : $run;
+      $dv = ($dv == NULL) ? ($dv = '') : $dv;
+      $cNombre = ($cNombre == NULL) ? ($cNombre = '') : $cNombre;
       $cSegundoNombre = ($cSegundoNombre == NULL) ? ($cSegundoNombre = '') : $cSegundoNombre;
-      $cApellido      = ($cApellido == NULL) ? ($cApellido = '') : $cApellido;
-      $cUsuario       = ($cUsuario == NULL) ? ($cUsuario = '') : $cUsuario;
-      $cCorreo        = ($cCorreo == NULL) ? ($cCorreo = '') : $cCorreo;
-      $cContrasena    = ($cContrasena == NULL) ? ($cContrasena = '') : $cContrasena;
-      $oFototgrafia   = ($oFototgrafia == NULL) ? ($oFototgrafia = NULL) : $oFototgrafia;
+      $cApellido = ($cApellido == NULL) ? ($cApellido = '') : $cApellido;
+      $cUsuario = ($cUsuario == NULL) ? ($cUsuario = '') : $cUsuario;
+      $cCorreo = ($cCorreo == NULL) ? ($cCorreo = '') : $cCorreo;
+      $cContrasena = ($cContrasena == NULL) ? ($cContrasena = '') : $cContrasena;
+      $oFototgrafia = ($oFototgrafia == NULL) ? ($oFototgrafia = NULL) : $oFototgrafia;
 
       $user = new User;
       $user->run = $run;
@@ -113,51 +115,52 @@ class UsersController extends Controller
 
    public function setEditUser(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser         = $request->idUser;
-      $run            = $request->run;
-      $dv             = $request->dv;
-      $cNombre        = $request->cNombre;
+      $idUser = $request->idUser;
+      $run = $request->run;
+      $dv = $request->dv;
+      $cNombre = $request->cNombre;
       $cSegundoNombre = $request->cSegundoNombre;
-      $cApellido      = $request->cApellido;
-      $cUsuario       = $request->cUsuario;
-      $commune        = $request->commune;
-      $establishment  = $request->establishment;
-      $cCorreo        = $request->cCorreo;
-      $cContrasena    = $request->cContrasena;
+      $cApellido = $request->cApellido;
+      $cUsuario = $request->cUsuario;
+      $commune = $request->commune;
+      $establishment = $request->establishment;
+      $cCorreo = $request->cCorreo;
+      $cContrasena = $request->cContrasena;
       if ($cContrasena != NULL) {
-         $cContrasena    = Hash::make($request->cContrasena);
+         $cContrasena = Hash::make($request->cContrasena);
       }
-      $oFototgrafia   = $request->oFotografia;
+      $oFototgrafia = $request->oFotografia;
       $user = User::find($idUser);
 
-      $cNombre        = ($cNombre == NULL) ? ($cNombre = '') : $cNombre;
-      $run            = ($run == NULL) ? ($run = '') : $run;
-      $dv             = ($dv == NULL) ? ($dv = '') : $dv;
+      $cNombre = ($cNombre == NULL) ? ($cNombre = '') : $cNombre;
+      $run = ($run == NULL) ? ($run = '') : $run;
+      $dv = ($dv == NULL) ? ($dv = '') : $dv;
       $cSegundoNombre = ($cSegundoNombre == NULL) ? ($cSegundoNombre = '') : $cSegundoNombre;
-      $cApellido      = ($cApellido == NULL) ? ($cApellido = '') : $cApellido;
-      $cUsuario       = ($cUsuario == NULL) ? ($cUsuario = '') : $cUsuario;
-      $commune        = ($commune == NULL) ? ($commune = NULL) : $commune;
-      $establishment  = ($establishment == NULL) ? ($establishment = NULL) : $establishment;
-      $cCorreo        = ($cCorreo == NULL) ? ($cCorreo = '') : $cCorreo;
-      $cContrasena    = ($cContrasena == NULL) ? ($cContrasena = $user->password) : $cContrasena;
-      $oFototgrafia   = ($oFototgrafia == NULL) ? ($oFototgrafia = $user->file_id) : $oFototgrafia;
+      $cApellido = ($cApellido == NULL) ? ($cApellido = '') : $cApellido;
+      $cUsuario = ($cUsuario == NULL) ? ($cUsuario = '') : $cUsuario;
+      $commune = ($commune == NULL) ? ($commune = NULL) : $commune;
+      $establishment = ($establishment == NULL) ? ($establishment = NULL) : $establishment;
+      $cCorreo = ($cCorreo == NULL) ? ($cCorreo = '') : $cCorreo;
+      $cContrasena = ($cContrasena == NULL) ? ($cContrasena = $user->password) : $cContrasena;
+      $oFototgrafia = ($oFototgrafia == NULL) ? ($oFototgrafia = $user->file_id) : $oFototgrafia;
 
 
-      $user->firstname         = $cNombre;
-      $user->run               = $run;
-      $user->dv                = $dv;
-      $user->secondname        = $cSegundoNombre;
-      $user->lastname          = $cApellido;
-      $user->username          = $cUsuario;
-      $user->commune_id        = $commune;
-      $user->establishment_id  = $establishment;
-      $user->email             = $cCorreo;
-      $user->password          = $cContrasena;
-      $user->file_id           = $oFototgrafia;
-      $user->updated_by        = 1;
-      $user->updated_at        = date("Y-m-d");
+      $user->firstname = $cNombre;
+      $user->run = $run;
+      $user->dv = $dv;
+      $user->secondname = $cSegundoNombre;
+      $user->lastname = $cApellido;
+      $user->username = $cUsuario;
+      $user->commune_id = $commune;
+      $user->establishment_id = $establishment;
+      $user->email = $cCorreo;
+      $user->password = $cContrasena;
+      $user->file_id = $oFototgrafia;
+      $user->updated_by = 1;
+      $user->updated_at = date("Y-m-d");
       $user->save();
 
       return $user;
@@ -165,18 +168,19 @@ class UsersController extends Controller
 
    public function setChangeUserState(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser   = $request->idUser;
-      $state    = $request->state;
+      $idUser = $request->idUser;
+      $state = $request->state;
 
       $idUser = ($idUser == NULL) ? ($idUser = 0) : $idUser;
-      $state  = ($state == NULL) ? ($state = 0) : $state;
+      $state = ($state == NULL) ? ($state = 0) : $state;
 
       $user = User::find($idUser);
-      $user->state   = $state;
-      $user->updated_by  = 1;
-      $user->updated_at  = date("Y-m-d");
+      $user->state = $state;
+      $user->updated_by = 1;
+      $user->updated_at = date("Y-m-d");
       $user->save();
 
       //return $user;
@@ -184,13 +188,14 @@ class UsersController extends Controller
 
    public function setEditRoleByUser(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser   = $request->idUser;
-      $idRole   = $request->idRole;
+      $idUser = $request->idUser;
+      $idRole = $request->idRole;
 
-      $idUser  = ($idUser == NULL) ? ($idUser = '') : $idUser;
-      $idRole  = ($idRole == NULL) ? ($idRole = '') : $idRole;
+      $idUser = ($idUser == NULL) ? ($idUser = '') : $idUser;
+      $idRole = ($idRole == NULL) ? ($idRole = '') : $idRole;
 
       $countUserRole = UserRole::Where('user_id', '=', $idUser)->count();
 
@@ -209,11 +214,12 @@ class UsersController extends Controller
 
    public function getRolByUser(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser   = $request->idUser;
+      $idUser = $request->idUser;
 
-      $idUser  = ($idUser == NULL) ? ($idUser = 0) : $idUser;
+      $idUser = ($idUser == NULL) ? ($idUser = 0) : $idUser;
 
       $sql = "SELECT UR.role_id,
                    RO.name
@@ -228,11 +234,12 @@ class UsersController extends Controller
 
    public function getListPermissionByRoleAssigned(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser   = $request->idUser;
+      $idUser = $request->idUser;
 
-      $idUser  = ($idUser == NULL) ? ($idUser = 0) : $idUser;
+      $idUser = ($idUser == NULL) ? ($idUser = 0) : $idUser;
 
       $sql = "SELECT P.id,
                     P.name,
@@ -249,11 +256,12 @@ class UsersController extends Controller
 
    public function getListPermissionsByUser(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser   = $request->idUser;
+      $idUser = $request->idUser;
 
-      $idUser  = ($idUser == NULL) ? ($idUser = 0) : $idUser;
+      $idUser = ($idUser == NULL) ? ($idUser = 0) : $idUser;
 
       $sql = "SELECT 
                   P.id
@@ -271,11 +279,12 @@ class UsersController extends Controller
 
    public function setStoreRolePermissionsByUser(Request $request)
    {
-      if (!$request->ajax()) return redirect('/');
+      if (!$request->ajax())
+         return redirect('/');
 
-      $idUser   = $request->idUser;
+      $idUser = $request->idUser;
 
-      $idUser  = ($idUser == NULL) ? ($idUser = 0) : $idUser;
+      $idUser = ($idUser == NULL) ? ($idUser = 0) : $idUser;
 
       $PermissionsListOld = UserPermission::where('user_id', $request->input('idUser'));
 
@@ -283,7 +292,7 @@ class UsersController extends Controller
 
       $idUser = $request->input('idUser');
 
-      $listPermissions     = $request->listPermissionsFilter;
+      $listPermissions = $request->listPermissionsFilter;
       $listPermissionsSize = sizeof($listPermissions);
       if ($listPermissionsSize > 0) {
          foreach ($listPermissions as $key => $value) {
@@ -302,7 +311,7 @@ class UsersController extends Controller
 
    public function getListRolePermissionsByUser(Request $request)
    {
-      if (! $request->ajax() && ! $request->expectsJson()) {
+      if (!$request->ajax() && !$request->expectsJson()) {
          return redirect('/');
       }
 
