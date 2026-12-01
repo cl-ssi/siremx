@@ -22932,7 +22932,7 @@ axiosInstance.interceptors.request.use(function (config) {
   var metaToken = document.head.querySelector('meta[name="csrf-token"]');
   if (metaToken) {
     config.headers['X-CSRF-TOKEN'] = metaToken.content;
-    console.log('✓ Meta CSRF-TOKEN:', metaToken.content.substring(0, 20) + '...');
+    // console.log('✓ Meta CSRF-TOKEN:', metaToken.content.substring(0, 20) + '...');
   } else {
     console.log('✗ Meta CSRF-TOKEN no encontrado');
   }
@@ -22941,7 +22941,7 @@ axiosInstance.interceptors.request.use(function (config) {
   var xsrfMatch = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
   if (xsrfMatch) {
     config.headers['X-XSRF-TOKEN'] = decodeURIComponent(xsrfMatch[1]);
-    console.log('✓ Cookie X-XSRF-TOKEN:', decodeURIComponent(xsrfMatch[1]).substring(0, 20) + '...');
+    // console.log('✓ Cookie X-XSRF-TOKEN:', decodeURIComponent(xsrfMatch[1]).substring(0, 20) + '...');
   } else {
     console.log('✗ Cookie XSRF-TOKEN no encontrada');
   }

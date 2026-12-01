@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,7 +9,8 @@ class UserRole extends Model
     protected $table = 'users_roles';
 
     protected $fillable = [
-        'user_id','role_id'
+        'user_id',
+        'role_id'
     ];
 
     protected $primaryKey = 'user_id';

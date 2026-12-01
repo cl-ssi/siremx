@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Management;
 
-use App\User;
-use App\UserRole;
-use App\UserPermission;
+use App\Models\User;
+use App\Models\UserRole;
+use App\Models\UserPermission;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;

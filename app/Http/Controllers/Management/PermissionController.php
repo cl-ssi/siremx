@@ -2,69 +2,70 @@
 
 namespace App\Http\Controllers\Management;
 
-use App\Permission;
+use App\Models\Permission;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class PermissionController extends Controller
 {
-    // Obtener listado de Permisos
-    public function getlistPermissions(Request $request)
-    {
-      if(!$request->ajax()) return redirect('/');
-   
-      $idPermission         = $request->idPermission;
-      $name           = $request->name;
+  // Obtener listado de Permisos
+  public function getlistPermissions(Request $request)
+  {
+    if (!$request->ajax())
+      return redirect('/');
 
-      $idPermission = ($idPermission == NULL) ? ($idPermission = '') : $idPermission;
-      $name  = ($name == NULL) ? ($name = '') : $name;
+    $idPermission = $request->idPermission;
+    $name = $request->name;
 
-      if(!$idPermission)
-      {
-      $permissions = Permission::Where('name','LIKE','%'.$name.'%')->orderBy('slug', 'asc')->get();
-      }
-      else{
-      $permissions = Permission::Where('id','=',$idPermission)->orderBy('slug', 'asc')->get();
-      }
+    $idPermission = ($idPermission == NULL) ? ($idPermission = '') : $idPermission;
+    $name = ($name == NULL) ? ($name = '') : $name;
 
-      return $permissions->toArray();
+    if (!$idPermission) {
+      $permissions = Permission::Where('name', 'LIKE', '%' . $name . '%')->orderBy('slug', 'asc')->get();
+    } else {
+      $permissions = Permission::Where('id', '=', $idPermission)->orderBy('slug', 'asc')->get();
     }
 
-    public function setStorePermission(Request $request)
-    {
-      if(!$request->ajax()) return redirect('/');
+    return $permissions->toArray();
+  }
 
-      $name   = $request->name; 
-      $slug   = $request->slug;
+  public function setStorePermission(Request $request)
+  {
+    if (!$request->ajax())
+      return redirect('/');
 
-      $name = ($name == NULL) ? ($name = '') : $name;
-      $slug = ($slug == NULL) ? ($slug = '') : $slug;
+    $name = $request->name;
+    $slug = $request->slug;
 
-      $permission = new Permission;
-      $permission->name   = $name;
-      $permission->slug   = $slug;
-      $permission->save();
+    $name = ($name == NULL) ? ($name = '') : $name;
+    $slug = ($slug == NULL) ? ($slug = '') : $slug;
 
-    }
+    $permission = new Permission;
+    $permission->name = $name;
+    $permission->slug = $slug;
+    $permission->save();
 
-    public function setEditPermission(Request $request)
-    {
-      if(!$request->ajax()) return redirect('/');
+  }
 
-      $idPermission   = $request->idPermission;
-      $name           = $request->name; 
-      $slug           = $request->slug;
+  public function setEditPermission(Request $request)
+  {
+    if (!$request->ajax())
+      return redirect('/');
 
-      $idPermission = ($idPermission == NULL) ? ($idPermission = 0) : $idPermission;
-      $name         = ($name == NULL) ? ($name = '') : $name;
-      $slug         = ($slug == NULL) ? ($slug = '') : $slug;
+    $idPermission = $request->idPermission;
+    $name = $request->name;
+    $slug = $request->slug;
 
-      $permission = Permission::find($idPermission);
-      $permission->name   = $name;
-      $permission->slug   = $slug;
-      $permission->updated_at  = date("Y-m-d");
-      $permission->save();
+    $idPermission = ($idPermission == NULL) ? ($idPermission = 0) : $idPermission;
+    $name = ($name == NULL) ? ($name = '') : $name;
+    $slug = ($slug == NULL) ? ($slug = '') : $slug;
 
-    }
+    $permission = Permission::find($idPermission);
+    $permission->name = $name;
+    $permission->slug = $slug;
+    $permission->updated_at = date("Y-m-d");
+    $permission->save();
+
+  }
 }

@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Database\Seeder;
-use App\Derivation;
+use App\Models\Derivation;
 
 class DerivationsTableSeeder extends Seeder
 {

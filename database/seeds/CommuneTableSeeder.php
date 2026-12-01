@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Database\Seeder;
-use App\Commune;
+use App\Models\Commune;
 
 class CommuneTableSeeder extends Seeder
 {
@@ -17,9 +17,9 @@ class CommuneTableSeeder extends Seeder
         Commune::Create(['name' => 'General Lagos', 'code_deis' => '15202', 'region_id' => 16]);
         Commune::Create(['name' => 'Camarones', 'code_deis' => '15102', 'region_id' => 16]);
         Commune::Create(['name' => 'Iquique', 'code_deis' => '1101', 'population' => 223463, 'region_id' => 1]);
-        Commune::Create(['name' => 'Pica', 'code_deis' => '1405', 'population' => 5958,  'region_id' => 1]);
+        Commune::Create(['name' => 'Pica', 'code_deis' => '1405', 'population' => 5958, 'region_id' => 1]);
         Commune::Create(['name' => 'Alto Hospicio', 'code_deis' => '1107', 'population' => 129999, 'region_id' => 1]);
-        Commune::Create(['name' => 'Pozo Almonte', 'code_deis' => '1401','population' => 17395, 'region_id' => 1]);
+        Commune::Create(['name' => 'Pozo Almonte', 'code_deis' => '1401', 'population' => 17395, 'region_id' => 1]);
         Commune::Create(['name' => 'Huara', 'code_deis' => '1404', 'population' => 3000, 'region_id' => 1]);
         Commune::Create(['name' => 'Camiña', 'code_deis' => '1402', 'population' => 1375, 'region_id' => 1]);
         Commune::Create(['name' => 'Colchane', 'code_deis' => '1403', 'population' => 1583, 'region_id' => 1]);

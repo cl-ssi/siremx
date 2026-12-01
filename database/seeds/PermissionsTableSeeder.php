@@ -1,6 +1,6 @@
 <?php
 
-use App\Permission;
+use App\Models\Permission;
 use Illuminate\Database\Seeder;
 
 class PermissionsTableSeeder extends Seeder
@@ -138,6 +138,6 @@ class PermissionsTableSeeder extends Seeder
             'name' => 'Filtro: Ver Comunas',
             'slug' => 'commune.filter'
         ]);
-        
+
     }
 }
